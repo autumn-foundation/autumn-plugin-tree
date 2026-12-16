@@ -154,10 +154,8 @@ The current link gets `aria-current="page"`. Its ancestors are open.
 
 Focus does not change the selection.
 
-**Note:** ArrowRight, ArrowLeft and `*` need the tree keys of the keyboard
-core (autumn-foundation/autumn#3649). They are not in `autumn-web` 0.10.0.
-With 0.10.0 the other keys work, and the chevron opens and closes a node.
-With 0.10.0 a disabled node cannot take focus; use the chevron.
+ArrowRight, ArrowLeft and `*` come from the tree keys of the Autumn keyboard
+core. A disabled node can take focus, as the APG allows.
 
 ## Without JavaScript
 
@@ -187,15 +185,7 @@ cargo test
 cargo test --features system-tests --test browser -- --include-ignored --test-threads=1
 ```
 
-The browser tests need Chromium. The tree-key tests need the keyboard core
-from the autumn default branch, `trunk-dev`:
-
-```bash
-cargo test --features system-tests,core-tree-keys --test browser \
-  --config 'patch.crates-io.autumn-web.git="https://github.com/autumn-foundation/autumn"' \
-  --config 'patch.crates-io.autumn-web.branch="trunk-dev"' \
-  -- --include-ignored --test-threads=1
-```
+The browser tests need Chromium. Set `AUTUMN_CHROMIUM` to its path.
 
 ## License
 

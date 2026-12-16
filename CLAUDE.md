@@ -10,9 +10,7 @@ A widget pack for Autumn. One crate: `autumn-plugin-tree`. It has
 - Test: `cargo test`
 - Browser tests (Chromium):
   `cargo test --features system-tests --test browser -- --include-ignored --test-threads=1`
-- Tree-key tests (need the autumn default branch, `trunk-dev`):
-  `cargo test --features system-tests,core-tree-keys --test browser --config 'patch.crates-io.autumn-web.git="https://github.com/autumn-foundation/autumn"' --config 'patch.crates-io.autumn-web.branch="trunk-dev"' -- --include-ignored --test-threads=1`
-- Local autumn checkout: `--config 'patch.crates-io.autumn-web.path="../autumn/autumn"'`
+- Local autumn checkout: `--config 'patch.crates-io.autumn-web.path="../autumn/crates/autumn-web"'`
 
 ## Layout
 

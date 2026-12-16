@@ -81,7 +81,7 @@ fn the_plugin_declares_its_contract_and_installs_the_pack() {
         contract.label(),
         format!("autumn-plugin-tree {}", env!("CARGO_PKG_VERSION"))
     );
-    let verdict = autumn_web::plugin_contract::evaluate(&contract, "0.10.0");
+    let verdict = autumn_web::plugin_contract::evaluate(&contract, "0.12.0");
     assert_eq!(
         verdict,
         autumn_web::plugin_contract::ContractVerdict::Compatible
