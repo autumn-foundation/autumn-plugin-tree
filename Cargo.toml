@@ -24,7 +24,7 @@ maud = "0.27"
 serde = "1"
 
 [dev-dependencies]
-autumn-web = { version = "0.12", default-features = false, features = ["maud", "htmx", "embed-assets"] }
+autumn-web = { version = "0.12", default-features = false, features = ["maud", "htmx", "embed-assets", "plugin-conformance"] }
 proptest = "1"
 scraper = "0.29.0"
 serde = { version = "1", features = ["derive"] }
