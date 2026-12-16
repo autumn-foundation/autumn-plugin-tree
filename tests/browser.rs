@@ -400,14 +400,9 @@ async fn the_keyboard_core_moves_into_an_open_branch() {
     page.press("ArrowDown").await.unwrap();
     assert_eq!(focused(&page).await, "file-n-bin-node");
     page.press("ArrowDown").await.unwrap();
-    // `build` is disabled. The 0.10.0 core skips it. A core with the tree
-    // keys gives it focus, as the APG allows.
-    let expected = if cfg!(feature = "core-tree-keys") {
-        "file-n-build-node"
-    } else {
-        "file-n-docs-node"
-    };
-    assert_eq!(focused(&page).await, expected);
+    // `build` is disabled. The keyboard core gives it focus, as the APG
+    // allows.
+    assert_eq!(focused(&page).await, "file-n-build-node");
 }
 
 // ── Selection ───────────────────────────────────────────────────────────
@@ -931,7 +926,6 @@ async fn without_htmx_a_lazy_tree_stays_native() {
 
 // ── Tree keys of the keyboard core ──────────────────────────────────────
 
-#[cfg(feature = "core-tree-keys")]
 mod tree_keys {
     use super::*;
 

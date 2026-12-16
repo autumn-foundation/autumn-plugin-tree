@@ -15,19 +15,16 @@ exclude = [".github/", "docs/", "tests/fixtures/", "CLAUDE.md", "clippy.toml"]
 default = []
 # Browser tests in Chromium. They are `#[ignore]`d and need this feature.
 system-tests = ["autumn-web/system-tests", "autumn-web/htmx"]
-# Browser tests for ArrowRight, ArrowLeft and `*`. They need the tree keys of
-# the keyboard core, which are not in autumn-web 0.10.0.
-core-tree-keys = ["system-tests"]
 
 [dependencies]
 # No default features. The host app selects the Autumn features.
-autumn-web = { version = "0.10", default-features = false, features = ["maud"] }
+autumn-web = { version = "0.12", default-features = false, features = ["maud"] }
 # The `html!` macro expands to `maud::` paths.
 maud = "0.27"
 serde = "1"
 
 [dev-dependencies]
-autumn-web = { version = "0.10", default-features = false, features = ["maud", "htmx", "embed-assets"] }
+autumn-web = { version = "0.12", default-features = false, features = ["maud", "htmx", "embed-assets"] }
 proptest = "1"
 scraper = "0.29.0"
 serde = { version = "1", features = ["derive"] }
